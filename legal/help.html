@@ -3,302 +3,1385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centro de Ayuda y Guía de Uso - Zeus Video Caster</title>
+  <title>Centro de Ayuda y Preguntas Frecuentes</title>
+  <script>
+
+    var HELP_CONFIG = {
+      appName: "Zeus Video Caster",
+      developerName: "Digital CodecLabs",
+      supportEmail: "supportcodeclab@gmail.com",
+      lastUpdated: "2026/11/26"
+    };
+  </script>
   <style>
-    :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-callout: #eff6ff;
-      --border-callout: #3b82f6;
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border-color: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-page: #0b0f19;
-        --bg-card: #111827;
-        --bg-subtle: #1e293b;
-        --bg-callout: rgba(59, 130, 246, 0.12);
-        --border-callout: #60a5fa;
-        --text-primary: #f8fafc;
-        --text-secondary: #cbd5e1;
-        --text-muted: #94a3b8;
-        --accent: #60a5fa;
-        --accent-hover: #93c5fd;
-        --border-color: #1f2937;
-        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-      }
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-secondary);
-      line-height: 1.7;
-      padding: 2rem 1rem;
+      background-color: #f4f6fa;
+      color: #334155;
+      line-height: 1.65;
+      padding: 1.75rem 1rem 3rem;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
-      background-color: var(--bg-card);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e2e8f0;
       overflow: hidden;
     }
 
     header {
-      padding: 2.5rem 2.5rem 2rem;
-      border-bottom: 1px solid var(--border-color);
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), transparent);
+      padding: 2.25rem 2.25rem 1.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #f8fbff;
+      background: linear-gradient(145deg, rgba(0, 101, 202, 0.11), transparent 65%);
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--accent);
-      background-color: var(--bg-callout);
-      padding: 0.3rem 0.75rem;
+      color: #0065CA;
+      background-color: rgba(0, 101, 202, 0.08);
+      border: 1px solid rgba(0, 101, 202, 0.22);
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge svg {
+      width: 14px;
+      height: 14px;
+      margin-right: 0.45rem;
+      flex-shrink: 0;
     }
 
     h1 {
-      color: var(--text-primary);
-      font-size: 2rem;
+      color: #0f172a;
+      font-size: 1.95rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-subtitle {
+      color: #334155;
+      font-size: 1rem;
       margin-bottom: 0.4rem;
+      max-width: 65ch;
     }
 
     .last-updated {
-      color: var(--text-muted);
-      font-size: 0.92rem;
+      color: #64748b;
+      font-size: 0.86rem;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Search box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.15rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    #help-search {
+      width: 100%;
+      padding: 0.85rem 2.75rem 0.85rem 2.75rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #eef2f8;
+      color: #0f172a;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #help-search::-webkit-input-placeholder {
+      color: #64748b;
+    }
+
+    #help-search::placeholder {
+      color: #64748b;
+    }
+
+    #help-search:focus {
+      border-color: #0065CA;
+      box-shadow: 0 0 0 3px rgba(0, 101, 202, 0.25);
+    }
+
+    #clear-search {
+      display: none;
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #clear-search.visible {
+      display: inline-flex;
+    }
+
+    #clear-search:hover {
+      background-color: rgba(0, 101, 202, 0.08);
+      color: #0f172a;
+    }
+
+    /* Quick navigation chips (margin-based, works without flex gap on Chrome 44+) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -0.25rem;
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      margin: 0.25rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      border-color: #0065CA;
+      color: #0065CA;
+      background-color: rgba(0, 101, 202, 0.08);
+      text-decoration: none;
     }
 
     main {
-      padding: 2.25rem 2.5rem;
+      padding: 2rem 2.25rem 2.25rem;
     }
 
-    section {
-      margin-bottom: 2.25rem;
+    section.searchable-block {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 1.25rem;
     }
 
-    section:last-child {
+    section.searchable-block:last-of-type {
       margin-bottom: 0;
     }
 
-    h2 {
-      color: var(--text-primary);
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+    .is-hidden {
+      display: none !important;
     }
 
-    h2 .sec-num {
+    h2 {
+      color: #0f172a;
+      font-size: 1.26rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      letter-spacing: -0.01em;
+    }
+
+    h2 .sec-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: rgba(0, 101, 202, 0.08);
+      color: #0065CA;
+      margin-right: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    h2 .sec-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0.65rem 0 0.95rem 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+    }
+
+    li strong, p strong {
+      color: #0f172a;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background-color: #eef2f8;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+    }
+
+    a {
+      color: #0065CA;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: #0052a3;
+      text-decoration: underline;
+    }
+
+    /* Cards containers: block + margins fallback for Chrome 44-56, enhanced with CSS Grid */
+    .steps-grid,
+    .devices-grid {
+      margin-top: 0.9rem;
+    }
+
+    .step-card,
+    .device-card {
+      display: block;
+      background-color: #eef2f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .step-card:last-child,
+    .device-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background-color: var(--bg-callout);
-      color: var(--accent);
-      font-size: 0.85rem;
+      background-color: #0065CA;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card h3 {
+      color: #0f172a;
+      font-size: 1rem;
       font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: #334155;
+      margin: 0;
+    }
+
+    .device-card {
+      padding: 1.2rem;
+    }
+
+    .device-head {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .device-head svg {
+      width: 20px;
+      height: 20px;
+      color: #0065CA;
+      margin-right: 0.6rem;
       flex-shrink: 0;
     }
 
-    p {
-      margin-bottom: 1rem;
+    .device-card h3 {
+      color: #0f172a;
+      font-size: 1.02rem;
+      font-weight: 700;
     }
 
-    ul, ol {
-      margin: 0.75rem 0 1rem 1.4rem;
+    .device-card p {
+      font-size: 0.93rem;
+      margin-bottom: 0.5rem;
     }
 
-    li {
-      margin-bottom: 0.6rem;
+    .device-card .hint {
+      font-size: 0.87rem;
+      color: #64748b;
+      margin-bottom: 0;
     }
 
-    li strong {
-      color: var(--text-primary);
-    }
-
+    /* Callout boxes */
     .callout {
-      background-color: var(--bg-callout);
-      border-left: 4px solid var(--border-callout);
-      padding: 1rem 1.25rem;
-      border-radius: 0 10px 10px 0;
-      margin: 1rem 0;
-      font-size: 0.95rem;
+      background-color: rgba(0, 101, 202, 0.08);
+      border-left: 4px solid #0065CA;
+      padding: 1rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1rem 0 0;
+      font-size: 0.94rem;
     }
 
-    .callout strong {
-      color: var(--text-primary);
+    .callout ul {
+      margin: 0.5rem 0 0 1.2rem;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
+    .feature-box {
+      background-color: #edf4fc;
+      background: linear-gradient(135deg, rgba(0, 101, 202, 0.14), rgba(0, 101, 202, 0.04));
+      border: 1px solid rgba(0, 101, 202, 0.35);
+      border-radius: 16px;
+      padding: 1.35rem 1.4rem;
     }
 
-    a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
+    .feature-box h3 {
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
     }
 
-    .support-grid {
+    .quality-list {
+      list-style: none;
+      margin: 0.85rem 0 0;
+    }
+
+    .quality-item {
+      background-color: #eef2f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.94rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .quality-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-rec {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: #0065CA;
+      color: #ffffff;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      margin-top: 0.9rem;
+    }
+
+    details.faq-item {
+      display: block;
+      background-color: #eef2f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.15s ease;
+    }
+
+    details.faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    details.faq-item[open] {
+      border-color: #0065CA;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.05rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: #64748b;
+      margin-left: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      -webkit-transform: rotate(180deg);
+      transform: rotate(180deg);
+      color: #0065CA;
+    }
+
+    .faq-answer {
+      padding: 0.95rem 1.2rem 1.15rem;
+      font-size: 0.94rem;
+      color: #334155;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .faq-answer ul {
+      margin-bottom: 0;
+    }
+
+    /* No results message */
+    #no-results {
+      display: none;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      margin-bottom: 2rem;
+      background-color: #eef2f8;
+      border: 1px dashed #e2e8f0;
+      border-radius: 14px;
+    }
+
+    #no-results.visible {
+      display: block;
+    }
+
+    #no-results strong {
+      display: block;
+      color: #0f172a;
+      font-size: 1.04rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Support card */
+    .support-wrap {
       display: flex;
       justify-content: center;
       margin-top: 1rem;
     }
 
     .support-card {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.25rem 2rem;
+      background-color: #eef2f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
       text-align: center;
       width: 100%;
-      max-width: 360px;
+      max-width: 520px;
+    }
+
+    .support-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: rgba(0, 101, 202, 0.08);
+      color: #0065CA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .support-icon-circle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .support-card h3 {
+      color: #0f172a;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .support-card p {
+      font-size: 0.93rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0065CA;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0052a3;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-primary:active {
+      -webkit-transform: scale(0.99);
+      transform: scale(0.99);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .support-email-label {
+      display: block;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: #64748b;
+      word-break: break-all;
     }
 
     footer {
-      text-align: center;
-      padding: 1.5rem 2.5rem;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.35rem 2.25rem;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 0.86rem;
+      background-color: #eef2f8;
+    }
+
+    footer > span {
+      margin: 0.25rem 0.75rem 0.25rem 0;
+    }
+
+    .back-top {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin: 0.25rem 0;
+    }
+
+    /* Progressive enhancement for modern Grid browsers (Chrome 57+) */
+    @supports (display: grid) {
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 0.95rem;
+        gap: 0.95rem;
+      }
+
+      .devices-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 0.95rem;
+        gap: 0.95rem;
+      }
+
+      .quality-list {
+        display: grid;
+        grid-gap: 0.7rem;
+        gap: 0.7rem;
+      }
+
+      .faq-list {
+        display: grid;
+        grid-gap: 0.75rem;
+        gap: 0.75rem;
+      }
+
+      .step-card,
+      .device-card,
+      .quality-item,
+      details.faq-item {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 720px) {
+        .steps-grid,
+        .devices-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+
+    /* Dark theme (direct hex colors, zero CSS variables for full backward compatibility) */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #0D0D0D;
+        color: #cbd5e1;
+      }
+
+      .container {
+        background-color: #161616;
+        border-color: #262626;
+        box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
+      }
+
+      header {
+        border-bottom-color: #262626;
+        background-color: #161616;
+        background: linear-gradient(145deg, rgba(0, 101, 202, 0.14), transparent 65%);
+      }
+
+      .badge {
+        color: #3B9BFF;
+        background-color: rgba(0, 101, 202, 0.16);
+        border-color: rgba(59, 155, 255, 0.35);
+      }
+
+      h1, h2, .step-card h3, .device-card h3, .feature-box h3,
+      details.faq-item summary, #no-results strong, .support-card h3,
+      li strong, p strong {
+        color: #f8fafc;
+      }
+
+      .hero-subtitle, .step-card p, .faq-answer {
+        color: #cbd5e1;
+      }
+
+      .last-updated, .search-icon, #clear-search, .device-card .hint,
+      .faq-chevron, .support-email-label, footer {
+        color: #94a3b8;
+      }
+
+      #help-search {
+        border-color: #262626;
+        background-color: #1F1F1F;
+        color: #f8fafc;
+      }
+
+      #help-search::-webkit-input-placeholder {
+        color: #94a3b8;
+      }
+
+      #help-search::placeholder {
+        color: #94a3b8;
+      }
+
+      #help-search:focus {
+        border-color: #3B9BFF;
+        box-shadow: 0 0 0 3px rgba(59, 155, 255, 0.28);
+      }
+
+      #clear-search:hover {
+        background-color: rgba(0, 101, 202, 0.16);
+        color: #f8fafc;
+      }
+
+      .nav-chip {
+        background-color: #1F1F1F;
+        border-color: #262626;
+        color: #cbd5e1;
+      }
+
+      .nav-chip:hover {
+        border-color: #3B9BFF;
+        color: #3B9BFF;
+        background-color: rgba(0, 101, 202, 0.16);
+      }
+
+      h2 .sec-icon, .support-icon-circle {
+        background-color: rgba(0, 101, 202, 0.16);
+        color: #3B9BFF;
+      }
+
+      .device-head svg {
+        color: #3B9BFF;
+      }
+
+      a {
+        color: #3B9BFF;
+      }
+
+      a:hover {
+        color: #6cb4ff;
+      }
+
+      code {
+        background-color: #1F1F1F;
+        border-color: #262626;
+        color: #f8fafc;
+      }
+
+      .step-card, .device-card, .quality-item, details.faq-item,
+      #no-results, .support-card, footer {
+        background-color: #1F1F1F;
+        border-color: #262626;
+      }
+
+      .callout {
+        background-color: rgba(0, 101, 202, 0.16);
+        border-left-color: #3B9BFF;
+      }
+
+      .feature-box {
+        background-color: #151e29;
+        background: linear-gradient(135deg, rgba(0, 101, 202, 0.18), rgba(0, 101, 202, 0.06));
+        border-color: rgba(59, 155, 255, 0.35);
+      }
+
+      details.faq-item[open] {
+        border-color: #3B9BFF;
+      }
+
+      details.faq-item[open] .faq-chevron {
+        color: #3B9BFF;
+      }
+
+      .faq-answer {
+        border-top-color: #262626;
+      }
+
+      .btn-primary:hover {
+        background-color: #0074E8;
+      }
     }
 
     @media (max-width: 640px) {
       body {
-        padding: 0.75rem;
+        padding: 0.65rem 0.65rem 2rem;
+      }
+      .container {
+        border-radius: 16px;
       }
       header, main, footer {
-        padding: 1.5rem 1.25rem;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+      }
+      header {
+        padding-top: 1.6rem;
+        padding-bottom: 1.35rem;
+      }
+      main {
+        padding-top: 1.5rem;
+        padding-bottom: 1.75rem;
       }
       h1 {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
       }
       h2 {
         font-size: 1.12rem;
       }
+      .quick-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        -webkit-overflow-scrolling: touch;
+        margin: 0;
+      }
+      .nav-chip {
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin: 0 0.5rem 0 0;
+      }
+      .nav-chip:last-child {
+        margin-right: 0;
+      }
+      footer {
+        justify-content: center;
+        text-align: center;
+      }
+      footer > span {
+        margin-right: 0.75rem;
+      }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <div class="container">
     <header>
-      <span class="badge">Zeus Video Caster</span>
-      <h1>Centro de Ayuda y Guía de Uso</h1>
-      <p class="last-updated">Última actualización: <strong>22 de October de 2026</strong></p>
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+          <line x1="2" y1="20" x2="2.01" y2="20"/>
+        </svg>
+        <span data-app-name>Centro de Ayuda</span>
+      </span>
+      <h1>Centro de Ayuda y Preguntas Frecuentes</h1>
+      <p class="hero-subtitle">Aprende a conectar tu televisor, mejorar la reproducción y resolver cualquier problema paso a paso.</p>
+      <p class="last-updated">Última actualización: <strong data-last-updated>Reciente</strong></p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="search"
+          id="help-search"
+          placeholder="Buscar ayuda (ej. Roku, sin sonido, VPN, navegador TV, batería)..."
+          aria-label="Buscar en el centro de ayuda"
+        />
+        <button type="button" id="clear-search" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="quick-nav" aria-label="Accesos rápidos">
+        <a class="nav-chip" href="#inicio-rapido">Inicio rápido</a>
+        <a class="nav-chip" href="#conectar-tv">Conectar TV</a>
+        <a class="nav-chip" href="#navegador-tv">Navegador de tu TV</a>
+        <a class="nav-chip" href="#videos-calidades">Calidades</a>
+        <a class="nav-chip" href="#videos-locales">Videos locales</a>
+        <a class="nav-chip" href="#resolucion-problemas">Diagnóstico</a>
+        <a class="nav-chip" href="#faq">Preguntas frecuentes</a>
+        <a class="nav-chip" href="#soporte">Soporte</a>
+      </nav>
     </header>
 
     <main>
-      <section>
-        <h2><span class="sec-num">1</span> Cómo enviar un video a tu TV en 3 pasos</h2>
-        <ol>
-          <li><strong>Busca tu página web:</strong> Usa la barra inferior de búsqueda para entrar al sitio web donde se encuentra el video que deseas ver.</li>
-          <li><strong>Reproduce el video dentro de la página:</strong> Toca el botón de reproducción (&gt;) del reproductor de la página web. Al empezar a cargar el video, <strong>Zeus Video Caster</strong> detectará el enlace automáticamente.</li>
-          <li><strong>Toca el botón de videos detectados:</strong> En la esquina inferior derecha aparecerá un botón flotante con el número de videos encontrados. Tócalo, selecciona el video y elige tu TV para transmitir.</li>
-        </ol>
-      </section>
+      <div id="no-results" role="status">
+        <strong>No encontramos resultados para tu búsqueda</strong>
+        <p>Prueba con otra palabra clave (por ejemplo: <em>Wi-Fi</em>, <em>Roku</em>, <em>sonido</em> o <em>batería</em>) o <a href="#soporte">contáctanos por correo</a>.</p>
+      </div>
 
-      <section>
-        <h2><span class="sec-num">2</span> Aparecen varias opciones en "Videos Encontrados", ¿cuál debo elegir?</h2>
-        <p>Muchas páginas web dividen un mismo video en distintas calidades o resoluciones para adaptarse a la velocidad de internet. Por eso verás varias opciones en la lista:</p>
-        <ul>
-          <li><strong>adaptive (Recomendado para empezar):</strong> Ajusta la calidad automáticamente según tu conexión y suele ser la opción más compatible.</li>
-          <li><strong>Resoluciones con números (ej. 1920&times;1080, 1280&times;720, 888&times;480):</strong> Indican el tamaño de la imagen. Un número mayor significa mayor nitidez (HD/Full HD), mientras que un número menor carga más rápido.</li>
-        </ul>
-        <div class="callout">
-          <strong>¿Qué hago si mi TV no reproduce una opción o no tiene sonido?</strong> Algunas televisiones no soportan ciertos formatos o tamaños específicos. Simplemente vuelve a abrir la lista de videos detectados y selecciona otra opción o resolución diferente (por ejemplo, prueba con 1280&times;720 o adaptive).
+      <!-- 1. Inicio rápido -->
+      <section id="inicio-rapido" class="searchable-block" data-searchable="inicio rapido pasos transmitir enviar video reproducir detectar boton flotante televisor">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </span>
+          Cómo transmitir un video en 3 pasos
+        </h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Entra a tu sitio web</h3>
+            <p>Usa el navegador integrado de <strong data-app-name>la aplicación</strong> para abrir la página web donde se encuentra el video que quieres ver.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Reproduce el video</h3>
+            <p>Toca el botón de reproducción dentro del reproductor de la página. Al empezar a cargar, la app detectará los enlaces automáticamente.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Elige el video y tu TV</h3>
+            <p>Toca el botón flotante de videos detectados, selecciona la calidad que prefieras y elige tu televisor para disfrutar en pantalla grande.</p>
+          </div>
         </div>
       </section>
 
-      <section>
-        <h2><span class="sec-num">3</span> Cómo transmitir archivos locales desde tu galería</h2>
-        <p>
-          También puedes transmitir archivos multimedia guardados directamente en tu teléfono sin necesidad de explorar carpetas locales dentro de la aplicación. Simplemente abre tu galería de fotos o administrador de archivos, selecciona un video o archivo de audio, toca el botón de <strong>"Compartir"</strong> o <strong>"Abrir con"</strong> del sistema y elige <strong>Zeus Video Caster</strong>. La aplicación transmitirá el archivo inmediatamente a tu televisor a través de tu red Wi-Fi local.
-        </p>
+      <!-- 2. Dispositivos compatibles -->
+      <section id="conectar-tv" class="searchable-block" data-searchable="dispositivos compatibles conectar tv chromecast google tv android roku dlna samsung lg hisense sony xbox playstation">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="13" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </span>
+          Dispositivos compatibles y cómo conectarlos
+        </h2>
+        <p>Asegúrate de que tu teléfono y tu pantalla estén conectados a la <strong>misma red Wi-Fi</strong> y elige el método compatible con tu dispositivo:</p>
+        <div class="devices-grid">
+          <div class="device-card">
+            <div class="device-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+                <line x1="2" y1="20" x2="2.01" y2="20"/>
+              </svg>
+              <h3>Chromecast / Google TV / Android TV</h3>
+            </div>
+            <p>Detección nativa automática dentro de la misma red Wi-Fi, con controles completos de reproducción, adelanto/retroceso y volumen.</p>
+            <p class="hint">Compatible con Chromecast, Google TV Streamer y Smart TVs con Android TV o Google Cast integrado.</p>
+          </div>
+
+          <div class="device-card">
+            <div class="device-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M7 15h10"/>
+              </svg>
+              <h3>Roku / Roku TV</h3>
+            </div>
+            <p>En tu Roku, abre <em>Configuración &rarr; Sistema &rarr; Configuración avanzada del sistema &rarr; Control por aplicaciones móviles</em> y selecciona <strong>Permisivo</strong> o <strong>Predeterminado</strong>.</p>
+            <p class="hint">Si tu Roku lo solicita la primera vez, instala o abre el canal receptor para iniciar la transmisión.</p>
+          </div>
+
+          <div class="device-card">
+            <div class="device-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="18" x2="12" y2="21"/>
+              </svg>
+              <h3>Smart TVs (DLNA)</h3>
+            </div>
+            <p>Compatible con televisores Samsung, LG, Hisense, Sony y otros modelos con soporte DLNA / MediaRenderer en tu red Wi-Fi local.</p>
+            <p class="hint">Si tu televisor muestra un aviso de permiso al conectar, acéptalo con el control remoto.</p>
+          </div>
+
+          <div class="device-card">
+            <div class="device-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <h3>Navegador Web de tu TV (Universal)</h3>
+            </div>
+            <p>Alternativa universal para Smart TVs antiguas, consolas (Xbox, PlayStation) o computadoras cuando tu televisor no aparece en Cast o DLNA.</p>
+            <p class="hint"><a href="#navegador-tv">Ver guía paso a paso &rarr;</a></p>
+          </div>
+        </div>
       </section>
 
-      <section>
-        <h2><span class="sec-num">4</span> ¿Por qué algunos sitios (como YouTube o videos protegidos con DRM) no funcionan?</h2>
-        <p>
-          Algunas plataformas de streaming aplican estrictas medidas de gestión de derechos digitales (DRM) o términos de servicio que prohíben la extracción y transmisión externa de flujos. Debido a que <strong>Zeus Video Caster</strong> respeta estos protocolos de seguridad, los flujos de video de plataformas con cifrado propietario o políticas restringidas (como el reproductor oficial de YouTube) no pueden ser interceptados ni transmitidos a través de nuestro detector de medios.
-        </p>
+      <!-- 3. Navegador Web de tu TV -->
+      <section id="navegador-tv" class="searchable-block" data-searchable="navegador web de tu tv universal ip 8080 favoritos control remoto d-pad flechas ok volumen tomar el control xbox playstation pc">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </span>
+          Guía: Navegador Web de tu TV
+        </h2>
+        <p>Si tu Smart TV, consola o computadora no aparece como dispositivo automático, puedes transmitir directamente usando su navegador web:</p>
+        <ol>
+          <li>En <strong data-app-name>la aplicación</strong>, toca el botón de Transmitir y selecciona <strong>"Navegador Web de tu TV"</strong>.</li>
+          <li>Abre el navegador de internet de tu televisor, consola o PC e ingresa la dirección local que muestra la app (por ejemplo, <code>http://192.168.1.X:8080</code>). <strong>Consejo:</strong> guárdala en los favoritos de tu TV para entrar con un clic la próxima vez.</li>
+          <li>Cuando la pantalla indique que está lista para recibir videos, selecciona cualquier video en tu teléfono y comenzará a reproducirse automáticamente.</li>
+        </ol>
+        <div class="callout">
+          <strong>Funciones incluidas en el receptor web:</strong>
+          <ul>
+            <li><strong>Control remoto de la TV (D-Pad):</strong> Usa las flechas y el botón OK/Enter del control para pausar, adelantar o retroceder, mover la barra de progreso y activar pantalla completa.</li>
+            <li><strong>Control desde tu teléfono:</strong> Ajusta el volumen, pausa o salta escenas directamente desde el reproductor expandido de <span data-app-name>la aplicación</span>.</li>
+            <li><strong>Sesión exclusiva ("Tomar el control"):</strong> Si otra pantalla ya estaba conectada al receptor, el televisor mostrará el botón <em>Tomar el control</em> para recuperar la sesión al instante.</li>
+          </ul>
+        </div>
       </section>
 
-      <section>
-        <h2><span class="sec-num">5</span> Solución a Problemas Comunes</h2>
-        <ul>
-          <li>
-            <strong>Mi televisión no aparece en la lista de dispositivos:</strong>
-            <ul>
-              <li>Asegúrate de que tu teléfono y tu Smart TV o Chromecast estén conectados exactamente a la misma red Wi-Fi (evita redes de invitados o datos móviles).</li>
-              <li>Si usas un dispositivo Roku, verifica en tu TV en <em>Configuración &gt; Sistema &gt; Configuración avanzada del sistema &gt; Control mediante apps móviles</em> y asegúrate de que esté configurado en <strong>Permisivo</strong> o <strong>Activado</strong>.</li>
-              <li>Si tu TV sigue sin aparecer, apaga y enciende el Wi-Fi de tu teléfono o reinicia tu televisor.</li>
-            </ul>
+      <!-- 4. Videos detectados y calidades -->
+      <section id="videos-calidades" class="searchable-block" data-searchable="videos detectados encontrados calidades resoluciones adaptive 1080p 720p 480p audio sonido formato incompatible">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/>
+              <line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/>
+              <line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/>
+              <line x1="9" y1="8" x2="15" y2="8"/>
+              <line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+          </span>
+          Videos detectados y elección de calidad
+        </h2>
+        <p>Muchas páginas web ofrecen un mismo video en distintas resoluciones o pistas para adaptarse a tu velocidad de internet:</p>
+        <ul class="quality-list">
+          <li class="quality-item">
+            <strong>adaptive</strong> <span class="tag-rec">Recomendado</span><br />
+            Ajusta la calidad de imagen automáticamente según la estabilidad de tu Wi-Fi y suele ser la opción más compatible con televisores.
           </li>
-          <li>
-            <strong>El video se detiene o se corta cuando apago la pantalla del teléfono:</strong>
-            <ul>
-              <li>Algunos videos requieren que tu teléfono mantenga la transmisión activa en tiempo real. Si el ahorro de batería de Android suspende la aplicación cuando la pantalla se apaga, la reproducción puede pausarse.</li>
-              <li>Para solucionarlo: abre <strong>Ajustes</strong> dentro de Zeus Video Caster, busca <strong>Optimización de batería</strong> y selecciona <strong>"Sin restricciones"</strong> o <strong>"No optimizar"</strong> para esta aplicación.</li>
-            </ul>
-          </li>
-          <li>
-            <strong>La página web abre muchas ventanas emergentes de publicidad:</strong>
-            <ul>
-              <li>Verifica en el menú de <strong>Ajustes</strong> de la aplicación que la opción de <strong>Bloquear anuncios</strong> esté activada para evitar ventanas emergentes intrusivas dentro del navegador.</li>
-            </ul>
+          <li class="quality-item">
+            <strong>Resoluciones fijas (ej. 1920&times;1080, 1280&times;720, 888&times;480)</strong><br />
+            Indican el tamaño exacto de imagen. Un número mayor ofrece mayor nitidez (HD/Full HD), mientras que un número menor carga más rápido en conexiones lentas.
           </li>
         </ul>
+        <div class="callout">
+          <strong>¿Una opción no reproduce o no tiene audio?</strong>
+          Algunas televisiones no admiten ciertos códecs de audio o video en archivos específicos. Abre de nuevo la lista de <em>Videos encontrados</em> y prueba otra resolución (por ejemplo, <code>1280&times;720</code> o <code>adaptive</code>), o envía el enlace mediante el <a href="#navegador-tv">Navegador Web de tu TV</a>.
+        </div>
       </section>
 
-      <section>
-        <h2><span class="sec-num">6</span> Contacto y Soporte Técnico</h2>
-        <p>Si necesitas ayuda adicional o tienes alguna consulta sobre el funcionamiento de Zeus Video Caster, comunícate con nosotros a través de nuestro canal de soporte:</p>
-        <div class="support-grid">
+      <!-- 5. Videos locales -->
+      <section id="videos-locales" class="searchable-block" data-searchable="videos locales galeria archivos compartir abrir con telefono wifi">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </span>
+          Transmitir videos locales desde tu teléfono
+        </h2>
+        <p>
+          Puedes enviar videos o archivos de audio guardados en tu teléfono sin otorgar permisos invasivos de almacenamiento. Solo abre tu aplicación de <strong>Galería</strong> o <strong>Archivos</strong>, selecciona el video, toca <strong>"Compartir"</strong> o <strong>"Abrir con"</strong> y elige <strong data-app-name>la aplicación</strong>. La transmisión se enviará directamente a tu televisor mediante tu red Wi-Fi local.
+        </p>
+      </section>
+
+      <!-- 6. Diagnóstico integrado -->
+      <section id="resolucion-problemas" class="searchable-block" data-searchable="resolucion de problemas diagnostico automatico wifi vpn subred escaneo no ves tu tv contactar soporte reporte">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </span>
+          Diagnóstico integrado (Resolución de problemas)
+        </h2>
+        <div class="feature-box">
+          <h3>¿Tu televisor no aparece o falla la conexión?</h3>
+          <p>
+            Dentro de <strong data-app-name>la aplicación</strong> tienes un asistente de diagnóstico automático en <strong><code>&vellip;</code> (Menú) &rarr; Resolución de problemas</strong> o tocando el botón <strong>"¿No ves tu TV?"</strong> en la ventana para elegir dispositivo.
+          </p>
+          <ul>
+            <li><strong>Comprobación automática:</strong> Verifica tu conexión Wi-Fi, detecta si hay una VPN o datos móviles activos, revisa la IP local/subred y realiza un escaneo rápido de Chromecast, DLNA y Roku.</li>
+            <li><strong>Soluciones guiadas:</strong> Un cuestionario breve de 4 pasos te indica exactamente qué ajustar según tu tipo de televisor.</li>
+            <li><strong>Contacto directo con reporte técnico:</strong> Al final del asistente, el botón <strong>"Contactar a soporte"</strong> prepara un correo con tus respuestas y el diagnóstico ya incluido para ayudarte más rápido.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section id="faq" class="searchable-block" data-searchable="preguntas frecuentes faq dudas comunes problemas soluciones">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </span>
+          Preguntas Frecuentes
+        </h2>
+
+        <div class="faq-list">
+          <details class="faq-item" data-searchable="mi tv chromecast no aparece lista dispositivos wifi router vpn datos moviles invitados reiniciar">
+            <summary>
+              Mi TV o Chromecast no aparece en la lista de dispositivos
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <ul>
+                <li><strong>Mismo Wi-Fi:</strong> Confirma que el teléfono y el televisor estén en la misma red Wi-Fi del mismo router (evita redes de invitados, hoteles o Wi-Fi público con aislamiento de clientes).</li>
+                <li><strong>Sin VPN ni datos móviles:</strong> Desactiva temporalmente cualquier VPN en el teléfono y verifica que estés usando Wi-Fi.</li>
+                <li><strong>Reinicia Wi-Fi o router:</strong> Apaga y enciende el Wi-Fi del teléfono o reinicia el televisor y el router para refrescar la detección en la red local.</li>
+                <li><strong>Asistente y alternativa:</strong> Abre <strong><code>&vellip;</code> &rarr; Resolución de problemas</strong> dentro de la app, o conecta mediante el <a href="#navegador-tv">Navegador Web de tu TV</a>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="no detecta video pagina web youtube netflix disney drm cifrado play">
+            <summary>
+              ¿Por qué no se detecta ningún video en una página web?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Primero asegúrate de presionar el botón <strong>Play</strong> en el reproductor de la página web, ya que muchos sitios no cargan el enlace del video hasta que empieza a reproducirse.</p>
+              <p>Ten en cuenta que plataformas con gestión de derechos digitales (DRM) o cifrado propietario (como YouTube, Netflix o Disney+) restringen por seguridad la interceptación externa de sus flujos de video, por lo que no pueden transmitirse desde el detector.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="video se detiene pausa corta apagar pantalla bloqueo ahorro bateria sin restricciones">
+            <summary>
+              El video se detiene o se corta cuando apago la pantalla del teléfono
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Algunos videos usan el teléfono como puente local mientras se reproducen. Si el ahorro de batería de Android suspende la aplicación al bloquear la pantalla, la transmisión puede pausarse.</p>
+              <p>Para evitarlo, abre <strong>Ajustes</strong> dentro de <span data-app-name>la aplicación</span>, toca <strong>Optimización de batería</strong> y selecciona <strong>"Sin restricciones"</strong> o <strong>"No optimizar"</strong> para la aplicación.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="no tiene sonido audio pantalla negra carga formato compatible volumen">
+            <summary>
+              El video carga en la TV pero no tiene sonido o la pantalla se queda en negro
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <ul>
+                <li>Abre de nuevo la lista de <em>Videos encontrados</em> y elige otra calidad disponible (por ejemplo, cambia a <code>adaptive</code> o <code>1280&times;720</code>).</li>
+                <li>Verifica que el volumen tanto del televisor como del reproductor dentro de <span data-app-name>la aplicación</span> no esté en 0%.</li>
+                <li>Si el problema persiste con ese sitio, prueba transmitir usando el <a href="#navegador-tv">Navegador Web de tu TV</a>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="anuncios publicidad ventanas emergentes popups bloquear adblock ajustes">
+            <summary>
+              La página web abre muchos anuncios o ventanas emergentes
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Abre el menú de <strong>Ajustes</strong> dentro de <span data-app-name>la aplicación</span> y comprueba que la opción <strong>Bloquear anuncios</strong> esté activada para filtrar ventanas emergentes y redirecciones molestas mientras navegas.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="otra pantalla conectada ocupado tomar el control navegador web tv sesion unica">
+            <summary>
+              En el Navegador Web de tu TV aparece "Otra pantalla está conectada"
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>El receptor web utiliza una sesión exclusiva a la vez para evitar que dos pantallas interfieran entre sí. Si cambiaste de televisor o abriste una pestaña nueva, simplemente selecciona el botón <strong>"Tomar el control"</strong> que aparece en la pantalla del televisor.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="actualizar app nueva version google play store compatibilidad">
+            <summary>
+              ¿Cómo actualizo <span data-app-name>la aplicación</span> a la versión más reciente?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Mantén siempre actualizada la aplicación directamente desde <strong>Google Play Store</strong>. Cada versión incluye mejoras de compatibilidad con nuevos formatos de video, televisores y estabilidad de red.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-searchable="privacidad historial contrasenas datos servidores locales seguridad">
+            <summary>
+              ¿La app guarda mi historial o contraseñas en servidores externos?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Tu historial de navegación, marcadores, pestañas y el envío de videos al televisor funcionan localmente dentro de tu dispositivo y tu propia red Wi-Fi.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8. Soporte técnico (Solo correo electrónico) -->
+      <section id="soporte" class="searchable-block" data-searchable="contacto soporte tecnico correo electronico email ayuda reporte">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          Contacto y Soporte Técnico
+        </h2>
+        <div class="support-wrap">
           <div class="support-card">
-            <p style="margin-bottom: 0.25rem;"><strong>Comunidad de Telegram</strong></p>
-            <p style="margin-bottom: 0;"><a href="https://t.me/zeusvc" target="_blank" rel="noopener noreferrer">Unirse al Grupo</a></p>
+            <span class="support-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <h3>Soporte Técnico por Correo Electrónico</h3>
+            <p>
+              Para recibir atención más rápida, te recomendamos abrir primero <strong><code>&vellip;</code> &rarr; Resolución de problemas &rarr; Contactar a soporte</strong> dentro de <span data-app-name>la aplicación</span>, ya que adjunta automáticamente el diagnóstico técnico. También puedes escribirnos directamente:
+            </p>
+            <a class="btn-primary" data-support-mailto href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Enviar correo a soporte
+            </a>
+            <span class="support-email-label" data-support-email>Soporte Técnico</span>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      &copy; Digital Codec Labs. Todos los derechos reservados.
+      <span>&copy; <span data-dev-name>Nuestro equipo</span>. Todos los derechos reservados.</span>
+      <a class="back-top" href="#top">Volver arriba &uarr;</a>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var cfg = window.HELP_CONFIG || {};
+      var appName = cfg.appName || 'la aplicación';
+      var developerName = cfg.developerName || 'Nuestro equipo';
+      var supportEmail = cfg.supportEmail || '';
+      var lastUpdated = cfg.lastUpdated || 'Reciente';
+
+      function fillText(selector, value) {
+        var nodes = document.querySelectorAll(selector);
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = value;
+        }
+      }
+
+      function applyConfig() {
+        document.title = 'Centro de Ayuda y Preguntas Frecuentes - ' + appName;
+        fillText('[data-app-name]', appName);
+        fillText('[data-dev-name]', developerName);
+        fillText('[data-last-updated]', lastUpdated);
+
+        var mailtoLinks = document.querySelectorAll('[data-support-mailto]');
+        for (var j = 0; j < mailtoLinks.length; j++) {
+          if (supportEmail) {
+            mailtoLinks[j].setAttribute('href', 'mailto:' + supportEmail);
+          } else {
+            mailtoLinks[j].setAttribute('href', '#soporte');
+          }
+        }
+        fillText('[data-support-email]', supportEmail || 'Soporte Técnico');
+      }
+
+      applyConfig();
+
+      var input = document.getElementById('help-search');
+      var clearBtn = document.getElementById('clear-search');
+      var noResults = document.getElementById('no-results');
+      var faqSection = document.getElementById('faq');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section.searchable-block'));
+      var faqItems = Array.prototype.slice.call(document.querySelectorAll('details.faq-item'));
+
+      function setClass(el, cls, enabled) {
+        if (!el) return;
+        if (el.classList) {
+          if (enabled) {
+            el.classList.add(cls);
+          } else {
+            el.classList.remove(cls);
+          }
+        } else {
+          var current = ' ' + (el.className || '') + ' ';
+          var has = current.indexOf(' ' + cls + ' ') !== -1;
+          if (enabled && !has) {
+            el.className = (el.className ? el.className + ' ' : '') + cls;
+          } else if (!enabled && has) {
+            el.className = current.replace(' ' + cls + ' ', ' ').replace(/^\s+|\s+$/g, '');
+          }
+        }
+      }
+
+      function normalize(text) {
+        if (!text) return '';
+        var str = String(text).toLowerCase();
+        if (typeof str.normalize === 'function') {
+          str = str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        return str.replace(/^\s+|\s+$/g, '');
+      }
+
+      function applyFilter() {
+        var rawQuery = input ? input.value : '';
+        var query = normalize(rawQuery);
+
+        setClass(clearBtn, 'visible', query.length > 0);
+
+        if (!query) {
+          sections.forEach(function (sec) {
+            setClass(sec, 'is-hidden', false);
+          });
+          faqItems.forEach(function (item) {
+            setClass(item, 'is-hidden', false);
+            item.open = false;
+          });
+          setClass(noResults, 'visible', false);
+          return;
+        }
+
+        var terms = query.split(/\s+/).filter(Boolean);
+        var visibleSections = 0;
+
+        function matchesAll(haystack) {
+          return terms.every(function (t) {
+            return haystack.indexOf(t) !== -1;
+          });
+        }
+
+        var visibleFaqs = 0;
+        faqItems.forEach(function (item) {
+          var text = normalize(item.textContent + ' ' + (item.getAttribute('data-searchable') || ''));
+          var matched = matchesAll(text);
+          setClass(item, 'is-hidden', !matched);
+          item.open = matched;
+          if (matched) visibleFaqs++;
+        });
+
+        sections.forEach(function (sec) {
+          if (sec === faqSection) {
+            var faqVisible = visibleFaqs > 0;
+            setClass(sec, 'is-hidden', !faqVisible);
+            if (faqVisible) visibleSections++;
+            return;
+          }
+
+          var secText = normalize(sec.textContent + ' ' + (sec.getAttribute('data-searchable') || ''));
+          var secMatched = matchesAll(secText);
+          setClass(sec, 'is-hidden', !secMatched);
+          if (secMatched) visibleSections++;
+        });
+
+        setClass(noResults, 'visible', visibleSections === 0);
+      }
+
+      if (input) {
+        input.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && input) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          applyFilter();
+          input.focus();
+        });
+      }
+    })();
+  </script>
 
 </body>
 </html>
